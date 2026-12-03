@@ -155,7 +155,7 @@ export function HeroStudioPreview() {
                   </h3>
                 </div>
                 <a
-                  href="https://skcad.skdigitalservices.online/"
+                  href="https://skcad.skdigitalservices.online"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-500 transition-colors shrink-0"
