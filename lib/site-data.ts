@@ -92,6 +92,7 @@ export const FOUNDER_PROFILE = {
     "Full-stack specialist across Next.js, React, TypeScript, PHP (PDO) & SQL",
   ],
   socials: [
+    {label:"portfolio", handle:"skdigitalservices.online", url:"https://saddam.skdigitalservices.online"},
     {
       label: "GitHub",
       handle: "@techsaddam",
