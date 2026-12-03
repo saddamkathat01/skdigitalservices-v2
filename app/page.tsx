@@ -1,6 +1,8 @@
 import React from "react";
 import { HeroStudioPreview } from "@/components/home/hero-studio-preview";
 import Link from "next/link";
+import { HeroCtaButtons } from "@/components/sections/hero-cta-buttons";
+import {buttonVariants} from "@/components/ui/button";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,7 +15,7 @@ import {
   Terminal,
   ExternalLink,
 } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -30,6 +32,8 @@ import {
   PRODUCTS_DATA,
   SITE_CONFIG,
 } from "@/lib/site-data";
+
+import { GlobalTrustStrip } from "@/components/sections/global-trust-strip";
 
 const PROCESS_STEPS = [
   {
@@ -68,7 +72,7 @@ export default function HomePage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3.5 py-1 text-xs font-semibold tracking-wide text-indigo-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
-                SOFTWARE ENGINEERING · WEB PLATFORMS · DIGITAL PRODUCTS
+                GLOBAL ENGINEERING PARTNER · US · EUROPE · INDIA
               </div>
 
               <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
@@ -77,37 +81,17 @@ export default function HomePage() {
               </h1>
 
               <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                {SITE_CONFIG.name} partners with enterprises, educational
-                institutions, and growing businesses to engineer scalable web
-                applications while building in-house software like{" "}
+                {SITE_CONFIG.name} partners with businesses across the US,
+                Europe, and India to engineer scalable Next.js web platforms and
+                workflow automation—while building in-house software like{" "}
                 <strong className="font-semibold text-slate-900">
                   {PRODUCTS_DATA.skcad.name}
-                </strong>{" "}
-                and publishing technical engineering books.
+                </strong>
+                .
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <Link
-                  href="/contact"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "bg-slate-900 hover:bg-indigo-600 text-white px-6 h-12 text-sm font-semibold"
-                  )}
-                >
-                  Start a Project
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-                <Link
-                  href="/work"
-                  className={cn(
-                    buttonVariants({ variant: "outline", size: "lg" }),
-                    "border-slate-300 text-slate-800 hover:bg-slate-100 px-6 h-12 text-sm font-semibold"
-                  )}
-                >
-                  Explore Our Work
-                </Link>
-              </div>
-
+              <HeroCtaButtons />
+{/* 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs font-medium text-slate-500">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -115,18 +99,20 @@ export default function HomePage() {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                  ₹1.85 Cr+ Gateway Transactions Reconciled
+                  $220K+ (₹1.85 Cr+) Transactions Reconciled
                 </span>
-              </div>
+              </div> */}
             </div>
 
             {/* Right Visual: Authentic System & Product Architecture Card */}
             <div className="lg:col-span-6">
-  <HeroStudioPreview />
-</div>
+              <HeroStudioPreview />
+            </div>
           </div>
         </div>
-      </section>
+      </section> 
+
+      <GlobalTrustStrip />
 
       {/* 2. CREDIBILITY STRIP */}
       <section className="border-b border-slate-200 bg-slate-50 py-8">

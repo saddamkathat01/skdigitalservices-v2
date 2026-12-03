@@ -74,9 +74,10 @@ export const SITE_CONFIG = {
   description:
     "SK Digital Services engineers custom web applications, enterprise portals, high-converting websites, and standalone software products like SKCAD.",
   url: "https://skdigitalservices.online",
-  email: "contact@skdigitalservices.online",
+  email: "skdigitalservicesindia@gmail.com",
   whatsappNumber: "917877273718",
   location: "Ajmer, Rajasthan, India",
+  calUrl: "https://cal.com/skdigitalservices/15min", // Apna actual Cal.com link yahan daalein
 };
 
 export const FOUNDER_PROFILE = {

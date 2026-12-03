@@ -409,11 +409,11 @@ export function ContactForm() {
             className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
           >
             <option value="">Not decided yet</option>
-            <option value="Under ₹10,000">Under ₹10,000</option>
-            <option value="₹10,000–₹25,000">₹10,000–₹25,000</option>
-            <option value="₹25,000–₹50,000">₹25,000–₹50,000</option>
-            <option value="₹50,000–₹1,00,000">₹50,000–₹1,00,000</option>
-            <option value="Above ₹1,00,000">Above ₹1,00,000</option>
+            <option value="under_500_usd">Under $500 (₹40,000) — Landing Page / Audit</option>
+<option value="500_to_1500_usd">$500 – $1,500 (₹40k – ₹1.25L) — Business Site / MVP</option>
+<option value="1500_to_5000_usd">$1,500 – $5,000 (₹1.25L – ₹4L) — Custom Web App / Portal</option>
+<option value="above_5000_usd">$5,000+ (₹4L+) — Full Platform / Ongoing Retainer</option>
+
             <option value="I'd like guidance">I&apos;d like guidance</option>
           </select>
         </div>

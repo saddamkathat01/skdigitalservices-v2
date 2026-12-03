@@ -2,11 +2,13 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { track } from "@vercel/analytics";
 import {
-  ArrowUpRight,
   Check,
   MapPin,
-  MessageCircle,
   ShieldCheck,
+  MessageCircle,
+  ArrowUpRight,
+  Calendar,
+  Globe,
 } from "lucide-react";
 import {
   Accordion,
@@ -45,27 +47,37 @@ const CONTACT_FAQS = [
   {
     question: "Do I need complete requirements before contacting you?",
     answer:
-      "No. You can start with an idea or a problem. We'll discuss the details and clarify the requirements together.",
+      "No. You can start with an idea, a rough brief, or a workflow problem. We'll help structure the scope, milestones, and technical approach together.",
   },
   {
-    question: "Can you help a small business or startup?",
+    question: "Do you work with clients outside India, such as in the US and Europe?",
     answer:
-      "Yes. We can discuss a suitable website or digital solution based on your goals, essential features and budget.",
+      "Yes. We work with startups, local businesses, and agencies across the US, Europe, and India through async progress updates, Google Meet discovery calls, and overlapping hours across EST/PST, CET/GMT, and IST.",
+  },
+  {
+    question: "How do international billing and payments work?",
+    answer:
+      "We can scope projects in USD ($), EUR (€), or INR (₹) based on your preference, with milestone-based invoicing via Wise, Payoneer, Stripe, bank transfer, or Indian payment/GST channels as applicable.",
   },
   {
     question: "How much will my project cost?",
     answer:
-      "It depends on the scope, design, functionality and integrations. Once we understand your requirements, we can discuss an estimate.",
+      "Pricing depends on scope, UI/UX complexity, custom workflows, and integrations. Whether you need a focused landing page, an MVP, or a custom web platform, we share a transparent estimate after understanding your goals.",
+  },
+  {
+    question: "Will I own the source code, and do you sign an NDA?",
+    answer:
+      "Yes. We are happy to sign an NDA before reviewing sensitive specs, and upon milestone/project completion you receive full ownership of your custom source code, assets, and deployment setup.",
   },
   {
     question: "Can you improve or maintain an existing website?",
     answer:
-      "You can contact us about website updates, maintenance, performance and technical improvements. We'll first review what you need.",
+      "Yes. We help with redesigns, performance optimization, bug fixes, feature additions, and ongoing maintenance after reviewing your current codebase or live site.",
   },
   {
-    question: "Can we meet in person?",
+    question: "Can we meet online or in person?",
     answer:
-      "In-person meetings can be arranged in Ajmer by prior appointment at a mutually agreed location, subject to availability. Online consultations are also available.",
+      "Online consultations and Google Meet calls are available globally. In-person meetings can also be arranged in Ajmer by prior appointment at a mutually agreed location, subject to availability.",
   },
 ];
 
@@ -88,9 +100,39 @@ export default function ContactPage() {
                 </h1>
                 <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
                   You don&apos;t need every requirement figured out. Share what
-                  you know so far and we can discuss the right approach for
-                  your business, budget and goals.
+                  you know so far and we&apos;ll align on the right architecture,
+                  timeline, and transparent scope for your business.
                 </p>
+              </div>
+
+              {/* Direct 15-Min Discovery Call Card (Cal.com) */}
+              <div className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5 shadow-sm">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                      <Calendar className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold text-slate-900">
+                        Book a 15-Min Discovery Call
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                        Prefer a live chat first? Pick a Google Meet slot with
+                        overlap hours for US (EST/PST), Europe (CET/GMT), and
+                        India (IST).
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <a
+                  href={SITE_CONFIG.calUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-600"
+                >
+                  Schedule on Cal.com
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
               </div>
 
               {/* Promises */}
@@ -104,8 +146,8 @@ export default function ContactPage() {
                       Start where you are
                     </p>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      An idea, a new website, or an existing problem—we can
-                      start with the basics.
+                      An early idea, a legacy redesign, or custom automation—we
+                      help define the roadmap from day one.
                     </p>
                   </div>
                 </div>
@@ -116,40 +158,48 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <p className="text-sm font-bold text-slate-900">
-                      Clear next steps
+                      Clear scope &amp; 100% code ownership
                     </p>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      Discuss requirements, scope and an estimate before deciding
-                      to proceed.
+                      Fixed milestones, NDA readiness, and full GitHub
+                      repository handover upon completion.
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Location Card */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-3.5 shadow-sm">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-sm font-bold text-slate-900">
-                    Based in Ajmer, Rajasthan
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Online consultations across India. In-person meetings in
-                    Ajmer by prior appointment at a mutually agreed location.
-                  </p>
+              {/* Global & Local Operations Card */}
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3.5 shadow-sm">
+                <div className="flex items-start gap-3.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <Globe className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">
+                      Serving Clients in US, Europe &amp; India
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      Remote-first delivery with international invoicing in USD
+                      ($), EUR (€), and INR (₹) via Wise, Payoneer, Stripe, or
+                      bank transfer.
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              {/* Security / Privacy Note */}
-              <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-4 flex items-start gap-3 text-xs leading-relaxed text-amber-950">
-                <ShieldCheck className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                <span>
-                  Share only the details needed to discuss your project. Please
-                  don&apos;t include passwords, payment details or other
-                  sensitive personal information.
-                </span>
+                <div className="flex items-start gap-3.5 border-t border-slate-100 pt-3.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+                    <MapPin className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">
+                      Headquartered in Ajmer, Rajasthan
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      In-person consultations in Ajmer available by prior
+                      appointment.
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* Direct WhatsApp Link */}
@@ -168,12 +218,22 @@ export default function ContactPage() {
                       Prefer WhatsApp?
                     </p>
                     <p className="text-xs text-slate-600">
-                      Start a direct conversation
+                      Start a quick direct message
                     </p>
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-emerald-700" />
               </a>
+
+              {/* Security / Privacy Note */}
+              <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-4 flex items-start gap-3 text-xs leading-relaxed text-amber-950">
+                <ShieldCheck className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                <span>
+                  Share only the details needed to discuss your project. Please
+                  don&apos;t include passwords, payment details or other
+                  sensitive personal information.
+                </span>
+              </div>
             </aside>
 
             {/* Right Interactive Form */}
