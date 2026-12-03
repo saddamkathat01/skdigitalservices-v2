@@ -116,8 +116,8 @@ export const FOUNDER_PROFILE = {
     },
     {
       label: "Live SKCAD App",
-      handle: "webcad-civil-xlz6.vercel.app",
-      url: "https://webcad-civil-xlz6.vercel.app/",
+      handle: "https://skcad.skdigitalservices.online/",
+      url: "https://skcad.skdigitalservices.online/",
     },
   ],
 };
@@ -622,7 +622,7 @@ export const PRODUCTS_DATA = {
     name: "SKCAD",
     badge: "Flagship Software · Live Beta",
     tagline: "Browser-Based 2D CAD Drafting & Civil Drawing Studio",
-    liveAppUrl: "https://webcad-civil-xlz6.vercel.app/",
+    liveAppUrl: "https://skcad.skdigitalservices.online/",
     description:
       "Engineered in-house by SK Digital Services, SKCAD brings precision 2D drafting, layer management, snap-to-grid geometry, and civil layout tools directly into the browser—no heavy desktop installation required.",
     highlights: [
