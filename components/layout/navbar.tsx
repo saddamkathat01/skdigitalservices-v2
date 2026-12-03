@@ -35,7 +35,7 @@ export function Navbar() {
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">
           <Image
-            src="/images/main_logo.webp"
+            src="/images/Main_logo.webp"
             alt="sk digital services logo"
             width={400}
             height={400}
