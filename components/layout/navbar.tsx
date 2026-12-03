@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { SITE_CONFIG } from "@/lib/site-data";
 
 const NAV_LINKS = [
-    { href: "/", label: "Home" },
+  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/work", label: "Our Work" },
   { href: "/products", label: "Products" },
@@ -33,14 +33,15 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-            <Image
-                src="/images/main_logo.webp"
-                alt="sk digital services logo"
-                width={400}
-                height={400}
-                className="h-50 w-60 object-contain transition-transform group-hover:scale-102"
-            />
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <Image
+            src="/images/main_logo.webp"
+            alt="sk digital services logo"
+            width={400}
+            height={400}
+            className="h-9 w-auto sm:h-11 md:h-12 object-contain transition-transform group-hover:scale-105"
+            priority
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -52,11 +53,10 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors ${
-                  isActive
+                className={`text-sm font-medium transition-colors ${isActive
                     ? "text-indigo-600 font-semibold"
                     : "text-slate-600 hover:text-slate-900"
-                }`}
+                  }`}
               >
                 {link.label}
               </Link>
