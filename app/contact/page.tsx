@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { track } from "@vercel/analytics";
 import {
   ArrowUpRight,
   Check,

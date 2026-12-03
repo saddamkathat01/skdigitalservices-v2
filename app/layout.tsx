@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { SITE_CONFIG } from "@/lib/site-data";
+import { Analytics } from "@vercel/analytics/react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -14,7 +15,6 @@ export const metadata: Metadata = {
     default: `${SITE_CONFIG.name} | Software Development, Web Platforms & Digital Products`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
-  
   keywords: [
     "Software Development Company Ajmer",
     "best software development company in Ajmer",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "Web Application Development Services in Ajmer",
     "Next.js Web Development",
     "Next.js Web Development Company",
-    "Next.js Web Development Services", 
+    "Next.js Web Development Services",
     "Next.js Web Development India",
     "Custom Enterprise Portals",
     "Payment Gateway Integration",
@@ -53,7 +53,35 @@ export const metadata: Metadata = {
     icon: "/images/icon.png",
     shortcut: "/images/icon.png",
     apple: "/images/icon.png",
-  }
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "SK Digital Services",
+  url: "https://www.skdigitalservices.online",
+  logo: "https://www.skdigitalservices.online/images/main_logo.webp",
+  description:
+    "Custom web application development, enterprise portals, workflow automation, and technical SEO engineering.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Ajmer",
+    addressRegion: "Rajasthan",
+    postalCode: "305001",
+    addressCountry: "IN",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+91-7877273718",
+    contactType: "customer service",
+    availableLanguage: ["English", "Hindi"],
+  },
+  sameAs: [
+    "https://github.com/techsaddam",
+    "https://www.linkedin.com/in/saddam-kathat",
+    "https://www.amazon.com/author/techsaddam",
+  ],
 };
 
 export default function RootLayout({
@@ -66,10 +94,15 @@ export default function RootLayout({
       <body
         className={`${inter.className} min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <Analytics />
       </body>
     </html>
   );

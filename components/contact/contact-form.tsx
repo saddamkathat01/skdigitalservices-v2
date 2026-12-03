@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import emailjs from "@emailjs/browser";
+import { track } from "@vercel/analytics";
 import {
   ArrowRight,
   CheckCircle2,
@@ -137,7 +138,7 @@ export function ContactForm() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+ const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setStatus({ type: "idle", text: "" });
 
@@ -173,6 +174,13 @@ export function ContactForm() {
         templateParams,
         EMAILJS_PUBLIC_KEY
       );
+
+      track("contact_form_submit", {
+        service: service || "not_specified",
+        project_stage: projectStage || "not_specified",
+        budget: budget || "not_decided",
+        preferred_contact: preferredContact || "Email",
+      });
 
       setStatus({
         type: "success",

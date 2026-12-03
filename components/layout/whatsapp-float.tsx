@@ -3,7 +3,7 @@
 import React from "react";
 import { MessageCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-data";
-import { text } from "stream/consumers";
+import { track } from "@vercel/analytics";
 
 export function WhatsAppFloat() {
   const message = encodeURIComponent(
@@ -17,6 +17,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
+      onClick={() => track("whatsapp_click", { location: "floating_button" })}
       className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/20 transition-all hover:bg-emerald-500 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
     >
       <MessageCircle className="h-5 w-5 fill-white/15" />
